@@ -6,7 +6,7 @@ import { appReducer } from './app/app.slice';
 import { authReducer, setupSessionSyncListener } from './auth/auth.slice';
 
 import type { MezonAdminContextValue } from '@mezon/transport';
-import { publishSessionUpdate } from '@mezon/transport';
+import { publishSessionUpdate, WINDOW_EVENTS } from '@mezon/transport';
 import { safeJSONParse } from 'mezon-js';
 import { adminApplicationReducer } from './application/applications.slice';
 import { categoriesReducer } from './categories/categories.slice';
@@ -181,7 +181,7 @@ export const initAdminStore = (mezon: MezonAdminContextValue) => {
 		};
 
 		if (!_storageListenerActive) {
-			window.addEventListener('storage', handleStorageChange);
+			window.addEventListener(WINDOW_EVENTS.storage, handleStorageChange);
 			_storageListenerActive = true;
 		}
 	}

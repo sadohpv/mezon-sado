@@ -168,11 +168,6 @@ export function BootstrapGate({ children, persistor, fallback }: Props) {
 		// 	}
 		// };
 
-		// window.addEventListener('CHECK_HEALTHY', handleHealthCheck);
-
-		// return () => {
-		// 	window.removeEventListener('CHECK_HEALTHY', handleHealthCheck);
-		// };
 	}, []);
 	if (checkConnect) {
 		return <NetworkErrorScreen />;

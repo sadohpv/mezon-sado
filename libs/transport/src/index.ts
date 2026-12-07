@@ -11,3 +11,4 @@ export * from './lib/realtimeServer';
 export * from './lib/sessionBridge';
 export * from './lib/socketState';
 export * from './lib/utils';
+export * from './lib/windowEvents';

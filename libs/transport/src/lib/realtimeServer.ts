@@ -1,10 +1,11 @@
+import { REALTIME_SERVER_CHANGED_EVENT, WINDOW_EVENTS } from './windowEvents';
+
 export type RealtimeServerChoice = 'auto' | 'vn1' | 'vn2' | 'us';
 export type PinnedRealtimeServer = Exclude<RealtimeServerChoice, 'auto'>;
 
 export const REALTIME_SERVER_CHOICES: RealtimeServerChoice[] = ['auto', 'vn1', 'vn2', 'us'];
 
 const REALTIME_SERVER_STORAGE_KEY = 'mezon_realtime_server';
-export const REALTIME_SERVER_CHANGED_EVENT = 'mezon:realtime-server-changed';
 const PROD_GATEWAY_HOST = 'gw.mezon.ai';
 
 const PINNED_HOSTS: Record<PinnedRealtimeServer, string> = {
@@ -59,7 +60,7 @@ export function setRealtimeServerChoice(choice: RealtimeServerChoice): void {
 
 // Another tab of the same browser shares the choice, so follow it there too.
 if (typeof window !== 'undefined') {
-	window.addEventListener('storage', (event) => {
+	window.addEventListener(WINDOW_EVENTS.storage, (event) => {
 		if (event.key !== REALTIME_SERVER_STORAGE_KEY || !isRealtimeServerOffered()) {
 			return;
 		}

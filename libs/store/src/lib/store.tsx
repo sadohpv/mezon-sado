@@ -27,7 +27,7 @@ import { POLICIES_FEATURE_KEY, policiesReducer } from './policies/policies.slice
 import { reactionReducer } from './reactionMessage/reactionMessage.slice';
 
 import type { MezonContextValue } from '@mezon/transport';
-import { publishSessionUpdate } from '@mezon/transport';
+import { publishSessionUpdate, WINDOW_EVENTS } from '@mezon/transport';
 import { setEmojiSourceResolver } from '@mezon/utils';
 import { safeJSONParse } from 'mezon-js';
 import { ACTIVITIES_API_FEATURE_KEY, activitiesAPIReducer } from './activities/activitiesAPI.slice';
@@ -524,7 +524,7 @@ export const initStore = (mezon: MezonContextValue, preloadedState?: PreloadedRo
 		};
 
 		if (!_storageListenerActive) {
-			window.addEventListener('storage', handleStorageChange);
+			window.addEventListener(WINDOW_EVENTS.storage, handleStorageChange);
 			_storageListenerActive = true;
 		}
 	}
